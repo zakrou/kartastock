@@ -1,0 +1,7 @@
+Analyzing karta-stock...                                        
+
+   info - Don't use 'BuildContext's across async gaps - lib\screens\admin\admin_create_request_screen.dart:293:15 - use_build_context_synchronously
+warning - The operand can't be 'null', so the condition is always 'false' - lib\screens\admin\requests_management_screen.dart:909:14 - unnecessary_null_comparison
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\admin\settings_screen.dart:676:15 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\admin\settings_screen.dart:677:15 - deprecated_member_use
+

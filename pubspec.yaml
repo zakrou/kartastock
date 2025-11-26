@@ -1,0 +1,54 @@
+name: kartastock
+description: Application de gestion de stock avec demandes et alertes automatiques
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Supabase
+  supabase_flutter: ^2.5.0
+
+  # State Management
+  provider: ^6.1.1
+
+  # UI & Icons
+  flutter_svg: ^2.0.9
+  google_fonts: ^6.1.0
+  intl: ^0.19.0
+
+  # Utils
+  shared_preferences: ^2.2.2
+  uuid: ^4.3.3
+  excel: ^4.0.6
+  pdf: ^3.11.3
+  file_saver: ^0.3.1
+  web: ^1.1.1
+  open_filex: ^4.7.0
+  path_provider: ^2.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/play_store.png"
+  min_sdk_android: 21 # Pour les icônes adaptatives Android
+  adaptive_icon_background: "#FFFFFF" # Couleur de fond (Android adaptatif)
+  adaptive_icon_foreground: "assets/play_store.png"
+
+flutter:
+  uses-material-design:
+    true
+    # ✅ Configuration correcte des assets
+  assets:
+    # Si vous avez un dossier assets avec des sous-dossiers
+    - assets/app_icon_foreground.png

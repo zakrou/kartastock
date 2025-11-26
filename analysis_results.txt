@@ -1,0 +1,62 @@
+Resolving dependencies...
+Downloading packages...
+  app_links 6.4.1 (7.0.0 available)
+  archive 3.6.1 (4.0.7 available)
+  characters 1.4.0 (1.4.1 available)
+  code_assets 0.19.10 (1.0.0 available)
+  flutter_launcher_icons 0.13.1 (0.14.4 available)
+  flutter_lints 3.0.2 (6.0.0 available)
+  hooks 0.20.5 (1.0.0 available)
+  image 4.3.0 (4.5.4 available)
+  intl 0.19.0 (0.20.2 available)
+  lints 3.0.0 (6.0.0 available)
+  matcher 0.12.17 (0.12.18 available)
+  material_color_utilities 0.11.1 (0.13.0 available)
+  native_toolchain_c 0.17.2 (0.17.4 available)
+  objective_c 9.2.0 (9.2.1 available)
+  path_provider_foundation 2.5.0 (retracted, 2.5.1 available)
+  test_api 0.7.7 (0.7.8 available)
+Got dependencies!
+16 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing karta-stock...                                        
+
+   info - Don't invoke 'print' in production code - lib\providers\auth_provider.dart:46:7 - avoid_print
+   info - Don't use 'BuildContext's across async gaps - lib\screens\admin\admin_create_request_screen.dart:293:15 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\admin\products_screen.dart:46:32 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\admin\products_screen.dart:48:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\admin\products_screen.dart:54:28 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\admin\products_screen.dart:76:32 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\admin\products_screen.dart:78:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\admin\products_screen.dart:84:28 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\admin\products_screen.dart:164:22 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\admin\products_screen.dart:166:24 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\admin\requests_management_screen.dart:563:7 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\admin\requests_management_screen.dart:564:7 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\screens\admin\requests_management_screen.dart:910:27 - use_build_context_synchronously
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\screens\admin\settings_screen.dart:391:13 - deprecated_member_use
+   info - 'groupValue' is deprecated and shouldn't be used. Use a RadioGroup ancestor to manage group value instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\admin\settings_screen.dart:676:15 - deprecated_member_use
+   info - 'onChanged' is deprecated and shouldn't be used. Use RadioGroup to handle value change instead. This feature was deprecated after v3.32.0-0.0.pre - lib\screens\admin\settings_screen.dart:677:15 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter - lib\screens\request_action_result_screen.dart:12:9 - use_super_parameters
+   info - Use 'const' with the constructor to improve performance - lib\screens\user\user_dashboard_screen.dart:599:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\user\user_dashboard_screen.dart:609:13 - prefer_const_constructors
+   info - Use 'const' with the constructor to improve performance - lib\screens\user\user_dashboard_screen.dart:619:13 - prefer_const_constructors
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:44:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:61:7 - avoid_print
+   info - Use 'const' with the constructor to improve performance - lib\services\auth_service.dart:64:28 - prefer_const_constructors
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:68:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:71:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\auth_service.dart:83:9 - avoid_print
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart' - lib\services\download\download_helper_io.dart:3:8 - unnecessary_import
+   info - The imported package 'path_provider' isn't a dependency of the importing package - lib\services\download\download_helper_io.dart:5:8 - depend_on_referenced_packages
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart' - lib\services\download\download_helper_web.dart:3:8 - unnecessary_import
+   info - Don't invoke 'print' in production code - lib\services\request_service.dart:59:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\request_service.dart:117:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\request_service.dart:132:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\request_service.dart:149:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\request_service.dart:151:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\request_service.dart:265:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\request_service.dart:320:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\request_service.dart:364:9 - avoid_print
+   info - Use 'const' for final variables initialized to a constant value - lib\widgets\stat_card.dart:397:7 - prefer_const_declarations
+

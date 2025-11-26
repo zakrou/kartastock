@@ -6,6 +6,8 @@ import '../../providers/product_provider.dart';
 import '../../models/request_model.dart';
 import '../../models/product_model.dart';
 import '../../utils/app_theme.dart';
+import '../../widgets/admin/admin_search_bar.dart';
+import '../../widgets/admin/admin_request_card.dart';
 import 'admin_create_request_screen.dart';
 
 class RequestsManagementScreen extends StatefulWidget {
@@ -293,41 +295,9 @@ class _RequestsManagementScreenState extends State<RequestsManagementScreen> {
   }
 
   Widget _buildSearchBar() {
-    return Container(
-      height: 44,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey[300]!),
-      ),
-      child: TextField(
-        controller: _searchController,
-        style: const TextStyle(fontSize: 14),
-        decoration: InputDecoration(
-          hintText: 'Rechercher...',
-          hintStyle: TextStyle(fontSize: 14, color: Colors.grey[400]),
-          prefixIcon:
-              Icon(Icons.search_rounded, color: Colors.grey[400], size: 20),
-          suffixIcon: _searchQuery.isNotEmpty
-              ? IconButton(
-                  icon: Icon(Icons.close_rounded,
-                      size: 18, color: Colors.grey[400]),
-                  onPressed: () {
-                    setState(() {
-                      _searchController.clear();
-                      _searchQuery = '';
-                    });
-                  },
-                )
-              : null,
-          border: InputBorder.none,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        ),
-        onChanged: (value) {
-          setState(() => _searchQuery = value);
-        },
-      ),
+    return AdminSearchBar(
+      controller: _searchController,
+      onChanged: (value) => setState(() => _searchQuery = value),
     );
   }
 
@@ -460,7 +430,7 @@ class _RequestsManagementScreenState extends State<RequestsManagementScreen> {
       ),
       itemCount: requests.length,
       itemBuilder: (context, index) {
-        return _ModernRequestCard(
+        return AdminRequestCard(
           request: requests[index],
           onTap: () => _showApprovalDialog(context, requests[index]),
         );
@@ -475,7 +445,7 @@ class _RequestsManagementScreenState extends State<RequestsManagementScreen> {
       itemBuilder: (context, index) {
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: _ModernRequestCard(
+          child: AdminRequestCard(
             request: requests[index],
             onTap: () => _showApprovalDialog(context, requests[index]),
           ),
@@ -604,184 +574,6 @@ class _RequestsManagementScreenState extends State<RequestsManagementScreen> {
 // ============================================
 // Card moderne et simple
 // ============================================
-class _ModernRequestCard extends StatelessWidget {
-  final RequestModel request;
-  final VoidCallback onTap;
-
-  const _ModernRequestCard({
-    required this.request,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    _getStatusColor();
-    final isExternal = request.department == 'Externe';
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.grey[200]!),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header
-            Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: isExternal
-                          ? [Colors.orange[400]!, Colors.orange[600]!]
-                          : [AppColors.primary, AppColors.primaryDark],
-                    ),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child: Text(
-                      request.userName.isNotEmpty
-                          ? request.userName[0].toUpperCase()
-                          : '?',
-                      style: TextStyle(
-                        color: isExternal
-                            ? const Color.fromARGB(255, 255, 255, 255)
-                            : const Color.fromARGB(255, 255, 255, 255),
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        request.userName,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        _formatDate(request.createdAt),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey[500],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                _buildStatusBadge(),
-              ],
-            ),
-
-            const SizedBox(height: 12),
-            Divider(height: 1, color: Colors.grey[200]),
-            const SizedBox(height: 12),
-
-            // Stats
-            Row(
-              children: [
-                _buildStat(
-                  icon: Icons.inventory_2_outlined,
-                  label: '${request.items.length} produits',
-                ),
-                const SizedBox(width: 16),
-                _buildStat(
-                  icon: Icons.shopping_bag_outlined,
-                  label: request.isPending
-                      ? '${request.totalItems} articles'
-                      : '${request.totalApprovedItems}/${request.totalItems}',
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStat({required IconData icon, required String label}) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 14, color: Colors.grey[600]),
-        const SizedBox(width: 4),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[600],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStatusBadge() {
-    final color = _getStatusColor();
-    final text = _getStatusText();
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: color,
-        ),
-      ),
-    );
-  }
-
-  Color _getStatusColor() {
-    if (request.isPending) return AppColors.pendingColor;
-    if (request.isApproved) return AppColors.approvedColor;
-    if (request.isPartial) return AppColors.warning;
-    return AppColors.rejectedColor;
-  }
-
-  String _getStatusText() {
-    if (request.isPending) return 'En attente';
-    if (request.isApproved) return 'Validée';
-    if (request.isPartial) return 'Partielle';
-    return 'Rejetée';
-  }
-
-  String _formatDate(DateTime date) {
-    final now = DateTime.now();
-    final difference = now.difference(date);
-
-    if (difference.inDays == 0) {
-      return 'Aujourd\'hui ${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
-    } else if (difference.inDays == 1) {
-      return 'Hier';
-    } else if (difference.inDays < 7) {
-      return 'Il y a ${difference.inDays}j';
-    } else {
-      return '${date.day}/${date.month}/${date.year}';
-    }
-  }
-}
 
 // ============================================
 // Dialog d'approbation simplifié

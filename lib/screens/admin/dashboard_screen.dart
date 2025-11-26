@@ -6,6 +6,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/product_provider.dart';
 import '../../providers/request_provider.dart';
 import '../../utils/app_theme.dart';
+import '../../widgets/admin/admin_search_bar.dart';
 import 'products_screen.dart';
 import 'requests_management_screen.dart';
 
@@ -134,7 +135,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               // Barre de recherche
               if (isDesktop) ...[
                 const SizedBox(width: 32),
-                _buildSearchBar(),
+                AdminSearchBar(
+                  controller: _searchController,
+                  width: 320,
+                  onChanged: (value) => setState(() {}),
+                ),
               ],
 
               const Spacer(),
@@ -413,58 +418,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
         );
       }).toList(),
-    );
-  }
-
-  Widget _buildSearchBar() {
-    return Container(
-      width: 320,
-      height: 40,
-      decoration: BoxDecoration(
-        color: const Color(0xFFF8F9FC),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: const Color(0xFFE8EBF0),
-          width: 1,
-        ),
-      ),
-      child: TextField(
-        controller: _searchController,
-        style: const TextStyle(
-          fontSize: 14,
-          color: Color(0xFF1A1D2E),
-        ),
-        decoration: InputDecoration(
-          hintText: 'Rechercher...',
-          hintStyle: const TextStyle(
-            fontSize: 14,
-            color: Color(0xFF9CA3AF),
-          ),
-          prefixIcon: const Icon(
-            Icons.search_rounded,
-            color: Color(0xFF9CA3AF),
-            size: 20,
-          ),
-          suffixIcon: _searchController.text.isNotEmpty
-              ? IconButton(
-                  icon: const Icon(
-                    Icons.close_rounded,
-                    size: 18,
-                    color: Color(0xFF9CA3AF),
-                  ),
-                  onPressed: () {
-                    setState(() => _searchController.clear());
-                  },
-                )
-              : null,
-          border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 10,
-          ),
-        ),
-        onChanged: (value) => setState(() {}),
-      ),
     );
   }
 

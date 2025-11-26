@@ -9,6 +9,8 @@ import '../../models/product_model.dart';
 import '../../models/request_model.dart';
 import '../../models/requester_model.dart';
 import '../../utils/app_theme.dart';
+import '../../widgets/admin/admin_search_bar.dart';
+import '../../widgets/admin/admin_section_header.dart';
 
 class AdminCreateRequestScreen extends StatefulWidget {
   const AdminCreateRequestScreen({super.key});
@@ -27,6 +29,7 @@ class _AdminCreateRequestScreenState extends State<AdminCreateRequestScreen> {
 
   final Map<String, int> _selectedProducts = {};
   bool _isLoading = false;
+  final _searchController = TextEditingController();
   String _searchQuery = '';
 
   OverlayEntry? _overlayEntry;
@@ -58,6 +61,7 @@ class _AdminCreateRequestScreenState extends State<AdminCreateRequestScreen> {
   void dispose() {
     _requesterController.dispose();
     _noteController.dispose();
+    _searchController.dispose();
     _requesterFocusNode.removeListener(_onFocusChange);
     _requesterFocusNode.dispose();
     _hideSuggestions();
@@ -590,13 +594,17 @@ class _AdminCreateRequestScreenState extends State<AdminCreateRequestScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSectionHeader(
-                'Catalogue des produits',
-                Icons.inventory_2_outlined,
+              const AdminSectionHeader(
+                title: 'Catalogue des produits',
+                icon: Icons.inventory_2_outlined,
                 subtitle: 'Sélectionnez les produits à ajouter',
               ),
               const SizedBox(height: 16),
-              _buildSearchBar(),
+              AdminSearchBar(
+                controller: _searchController,
+                onChanged: (value) => setState(() => _searchQuery = value),
+                hintText: 'Rechercher un produit...',
+              ),
               const SizedBox(height: 16),
               _buildProductsList(),
             ],
@@ -609,17 +617,17 @@ class _AdminCreateRequestScreenState extends State<AdminCreateRequestScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSectionHeader(
-                'Demandeur externe',
-                Icons.person_outline,
+              const AdminSectionHeader(
+                title: 'Demandeur externe',
+                icon: Icons.person_outline,
                 subtitle: 'Personne sans accès à l\'application',
               ),
               const SizedBox(height: 16),
               _buildRequesterField(),
               const SizedBox(height: 24),
-              _buildSectionHeader(
-                'Résumé de la demande',
-                Icons.receipt_long_outlined,
+              const AdminSectionHeader(
+                title: 'Résumé de la demande',
+                icon: Icons.receipt_long_outlined,
               ),
               const SizedBox(height: 16),
               _buildSelectedProductsSummary(),
@@ -636,80 +644,38 @@ class _AdminCreateRequestScreenState extends State<AdminCreateRequestScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionHeader(
-          'Demandeur externe',
-          Icons.person_outline,
+        const AdminSectionHeader(
+          title: 'Demandeur externe',
+          icon: Icons.person_outline,
           subtitle: 'Personne sans accès à l\'application',
         ),
         const SizedBox(height: 16),
         _buildRequesterField(),
         const SizedBox(height: 24),
         if (_selectedProducts.isNotEmpty) ...[
-          _buildSectionHeader(
-            'Résumé de la demande',
-            Icons.receipt_long_outlined,
+          const AdminSectionHeader(
+            title: 'Résumé de la demande',
+            icon: Icons.receipt_long_outlined,
           ),
           const SizedBox(height: 16),
           _buildSelectedProductsSummary(),
           const SizedBox(height: 24),
         ],
-        _buildSectionHeader(
-          'Catalogue des produits',
-          Icons.inventory_2_outlined,
+        const AdminSectionHeader(
+          title: 'Catalogue des produits',
+          icon: Icons.inventory_2_outlined,
           subtitle: 'Sélectionnez les produits à ajouter',
         ),
         const SizedBox(height: 16),
-        _buildSearchBar(),
+        AdminSearchBar(
+          controller: _searchController,
+          onChanged: (value) => setState(() => _searchQuery = value),
+          hintText: 'Rechercher un produit...',
+        ),
         const SizedBox(height: 16),
         _buildProductsList(),
         const SizedBox(height: 24),
         _buildNoteSection(),
-      ],
-    );
-  }
-
-  Widget _buildSectionHeader(String title, IconData icon, {String? subtitle}) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                AppColors.primary.withValues(alpha: 0.1),
-                AppColors.primary.withValues(alpha: 0.05),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Icon(icon, color: AppColors.primary, size: 20),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: -0.3,
-                ),
-              ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[500],
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
       ],
     );
   }
@@ -772,27 +738,6 @@ class _AdminCreateRequestScreenState extends State<AdminCreateRequestScreen> {
             _onRequesterChanged(value);
           },
         ),
-      ),
-    );
-  }
-
-  Widget _buildSearchBar() {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
-      ),
-      child: TextField(
-        decoration: InputDecoration(
-          hintText: 'Rechercher un produit...',
-          hintStyle: TextStyle(color: Colors.grey[400], fontSize: 14),
-          prefixIcon: Icon(Icons.search_rounded, color: Colors.grey[400]),
-          border: InputBorder.none,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        ),
-        onChanged: (value) => setState(() => _searchQuery = value),
       ),
     );
   }
